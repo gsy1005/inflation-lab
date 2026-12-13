@@ -100,7 +100,7 @@
 <body>
 <div class="page">
   <h1>美国通胀情景推演器</h1>
-  <p class="sub">油价 × 关税 × AI × 房租 × 美联储 五因素叠加 · 逐月同比预测 2026-11 → 2028-12 · Brent 现货 92.6 美元（2026-11-20）</p>
+  <p class="sub">油价 × 关税 × AI × 房租 × 美联储 五因素叠加 · 逐月同比预测 2026-11 → 2028-12 · Brent 现货 84.8 美元（2026-12-11）</p>
 
   <div class="card">
     <h2>结论（随情景实时更新）</h2>
@@ -126,7 +126,7 @@
     <div class="ctl">
       <span class="name"></span>
       <input type="range" id="oilRange" min="70" max="120" step="1" value="92" disabled>
-      <span class="val num" id="oilVal">期货曲线 →$78</span>
+      <span class="val num" id="oilVal">期货曲线 →$77</span>
       <span class="ends"><span>$70 深跌</span><span>Brent 目标价位，3 个月收敛到位</span><span>$120 冲高</span></span>
     </div>
     <div class="ctl">
@@ -192,7 +192,7 @@
   </div>
 
   <p class="foot">
-    方法：每月预测 = 基准路径（2026-11 ~ 2027-04 按已公布数据与短期预测锚定，其后按趋势外推衔接）+ 五个因素的增量。油价按经验法则分三波传导（汽油数周、能源服务约 6 个月、机票等核心渠道 6-12 个月）；关税一半走制成品（约 9 个月）、一半走中间品（约 30 个月）；AI 主要打核心 PCE；房租为住房贡献偏移；美联储每额外加息 1 次 ≈ 核心 PCE -0.035pp（6-14 个月起效）。数据：Brent 现货与期货曲线（2026-11-20，ICE / Trading Economics）。本工具为情景示意推演，非投资建议。
+    方法：每月预测 = 基准路径（2026-11 ~ 2027-04 按已公布数据与短期预测锚定，其后按趋势外推衔接）+ 五个因素的增量。油价按经验法则分三波传导（汽油数周、能源服务约 6 个月、机票等核心渠道 6-12 个月）；关税一半走制成品（约 9 个月）、一半走中间品（约 30 个月）；AI 主要打核心 PCE；房租为住房贡献偏移；美联储每额外加息 1 次 ≈ 核心 PCE -0.035pp（6-14 个月起效）。数据：Brent 现货与期货曲线（2026-12-11，ICE / Trading Economics）。本工具为情景示意推演，非投资建议。
   </p>
 </div>
 
@@ -202,9 +202,9 @@
   var MONTHS = [], y = 2026, m = 11;
   for (var i = 0; i < 26; i++) { MONTHS.push(y + "-" + (m < 10 ? "0" + m : m)); if (++m === 13) { y++; m = 1; } }
   var OIL_HIST = [63.3,61.0,68.0,88.0,112.0,118.0,100.0,93.0,90.0,89.0,92.0,108.0];
-  var SPOT = 92.6;
-  var OIL_CURVE = [92.6,91.5,90.0,88.5,88.0,86.5,85.0,84.0,83.0,82.0,81.0,80.0,79.5,79.0,
-                   78.5,78.2,78.0,77.8,77.6,77.4,77.2,77.0,77.0,77.0,77.0,77.0];
+  var SPOT = 84.8;
+  var OIL_CURVE = [92.6,84.8,83.5,82.5,81.5,80.5,79.5,78.5,78.0,77.5,77.2,77.0,77.0,77.0,
+                   77.0,77.0,77.0,77.0,77.0,77.0,77.0,77.0,77.0,77.0,77.0,77.0];
   var BASE = {
     cpi:  [3.76,3.58,3.53,3.38,2.77,2.20,2.05,1.95,1.88,1.85,1.82,1.80,1.77,1.78,
            1.79,1.80,1.82,1.83,1.85,1.86,1.87,1.88,1.88,1.89,1.89,1.89],
@@ -293,7 +293,7 @@
 
   var PRESETS = {
     base: { oilMode:"curve", oilLevel:92, tariff:0, ai:0, rent:0, fed:0,
-            desc:"基准情形：油价走期货曲线回落至 $78，关税/AI/房租中性；美联储 2026-09 起加息 3 次（已含在基准内）" },
+            desc:"基准情形：油价走期货曲线回落至 $77，关税/AI/房租中性；美联储 2026-09 起加息 3 次（已含在基准内）" },
     bull: { oilMode:"custom", oilLevel:78, tariff:-0.2, ai:-0.2, rent:-0.15, fed:2,
             desc:"乐观 · 去通胀：油价回落 $78 + 关税缓和退税 + AI 生产率红利提前 + 房租降温加快 + 美联储额外加息 2 次" },
     bear: { oilMode:"custom", oilLevel:115, tariff:0.3, ai:0.3, rent:0.15, fed:-2,
@@ -320,7 +320,7 @@
     });
     oilRange.disabled = state.oilMode === "curve";
     oilRange.value = state.oilLevel;
-    oilVal.textContent = state.oilMode === "curve" ? "期货曲线 →$78" : "$" + state.oilLevel + " /桶";
+    oilVal.textContent = state.oilMode === "curve" ? "期货曲线 →$77" : "$" + state.oilLevel + " /桶";
     tariffRange.value = state.tariff; tariffVal.textContent = fmtPp(state.tariff);
     aiRange.value = state.ai; aiVal.textContent = fmtPp(state.ai);
     rentRange.value = state.rent; rentVal.textContent = fmtPp(state.rent);
@@ -469,9 +469,10 @@
     ];
     var watch = [
       "<b>核心 PCE/CPI 环比</b>：0.17%/月 ≈ 年化 2%、0.21%/月 ≈ 2.5%——比同比更早揭示拐点。",
-      "<b>Brent 现货与期货曲线斜率</b>：跌破 85 或冲上 110 美元，就该重设油价滑块。",
+      "<b>Brent 现货与期货曲线斜率</b>：跌破 78 或冲上 100 美元，就该重设油价滑块。",
       "<b>新租约指数</b>（Zillow / Apartment List）：领先官方房租 3-4 个季度，决定房租滑块方向。",
       "<b>核心商品环比</b>：关税传导是否见顶的直接证据。",
+      "<b>柴油零售价与裂解价差</b>：货运成本 → 核心商品的间接领先指标（传导慢、幅度小，仅作参考）。",
       "<b>通胀预期</b>（密歇根 1 年预期、TIPS 盈亏平衡）：预期失锚才会把一次性冲击拖成工资-物价螺旋。",
       "<b>就业数据</b>（非农、初请失业金、解雇率）：就业再冷 → 服务与房租降温加速；意外转热 → 警惕读数回升。",
       "<b>关税日程</b>：最高法院裁决、退税方案、新一轮 232/301 调查。",
